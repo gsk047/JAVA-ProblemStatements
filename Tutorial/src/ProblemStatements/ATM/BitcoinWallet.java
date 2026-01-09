@@ -31,16 +31,23 @@ public class BitcoinWallet implements atmCompatible {
 		}
 	}
 
+//	@Override
+//	public void deposit(double depositeAmount, String note) {
+//		// TODO Auto-generated method stub
+//		
+//	}
+//	
 	@Override
-	public void deposit(double depositeAmount, String note) {
-		// TODO Auto-generated method stub
-		
+	public void deposit(double amount, String note) {
+	    System.out.println("Crypto Deposit Recieved.");
+	    System.out.println("Memo: " + note); // Just print the note
+	    deposit(amount); // Reuse the existing logic to add the money
 	}
 
-	@Override
-	public void saveBalance(double balance) {
-		// TODO Auto-generated method stub
-		
-	}
+//	@Override
+//	public void saveBalance(double balance) {
+//		// TODO Auto-generated method stub
+//		
+//	}
 
 }

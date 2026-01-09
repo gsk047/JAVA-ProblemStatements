@@ -101,7 +101,7 @@ public abstract class BankAccount implements atmCompatible{
 	 */
 
 	private String accountHolderName;
-	private static double balance;
+	private double balance;
 	private Scanner scanner = new Scanner(System.in);
 
 	public BankAccount() {
@@ -163,12 +163,12 @@ public abstract class BankAccount implements atmCompatible{
 		return accountHolderName;
 	}
 	
-	public void saveBalance(double balance) {
+	public static void saveBalance(double balance) {
 		try {
 			FileWriter writer = new FileWriter("Balance.txt");
 			writer.write(String.valueOf(balance));
 			writer.close();
-			
+			System.out.println("Balance Updated");
 		} catch (IOException e) {
 			System.out.println("Cannot update Balance");
 			e.printStackTrace();
@@ -239,7 +239,12 @@ public abstract class BankAccount implements atmCompatible{
 				account.withDraw(withDrawalAmount);
 				System.out.println("Balance: " + account.getBalance());
 			} else if (selectedOption == 4) {
-				account.saveBalance(balance);
+				try {
+					saveBalance(account.getBalance());
+				} catch (Exception e) {
+					// TODO Auto-generated catch block
+					e.printStackTrace();
+				}
 				continue;
 			} else {
 				System.out.println("Enter valid Menu number");

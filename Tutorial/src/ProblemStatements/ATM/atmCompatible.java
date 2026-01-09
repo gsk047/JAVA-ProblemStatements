@@ -10,6 +10,6 @@ public interface atmCompatible {
 
 	void deposit(double depositeAmount, String note);
 
-	void saveBalance(double balance);
+//	void saveBalance(double balance);
 	
 }
