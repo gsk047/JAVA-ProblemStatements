@@ -1,0 +1,31 @@
+The Concept: RAM vs. Hard Drive 🧠 vs. 💾
+Right now, your variable balance lives in RAM. RAM is fast but volatile—when the program stops, the electricity cuts, and the data vanishes.
+
+We need to move that data to the Hard Drive (into a simple text file), which is permanent.
+
+Step 1: The "Writer" Method ✍️
+You need to create a helper method (outside main) called saveBalance. It should accept one input: the double balance.
+
+The Algorithm:
+
+Prepare for Trouble: Since working with files is risky (e.g., the disk is full, or the file is locked), you must wrap your code in a try-catch block handling IOException.
+
+Open the File: use the Java class FileWriter. When you create a new FileWriter("filename.txt"), it either opens the existing file or creates a new one if it doesn't exist.
+
+Write the Data: The FileWriter only understands text (Strings). You need to take your double balance, convert it to a String (hint: String.valueOf(...)), and pass it to the .write() method.
+
+Close the Door: This is the most critical step. You must call .close() on your writer. If you don't, the file remains "open" and the data might never actually get saved.
+
+Step 2: The Trigger 🔫
+Now that you have the tool, you need to use it.
+
+Go to your main method loop. Look for Option 4 (Exit). Right before the break or program termination, call your new saveBalance(currentBalance) method.
+
+Your Mission 🚀
+Import java.io.FileWriter and java.io.IOException.
+
+Write the saveBalance method using the logic above.
+
+Call it when the user selects "Exit".
+
+Test it: Run the app, deposit some money, choose "Exit", and then look in your project folder. You should see a new file named balance.txt containing your number!

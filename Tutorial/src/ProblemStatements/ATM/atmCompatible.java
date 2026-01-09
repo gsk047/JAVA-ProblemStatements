@@ -9,5 +9,7 @@ public interface atmCompatible {
 	void withDraw(double withdrawalAmount);
 
 	void deposit(double depositeAmount, String note);
+
+	void saveBalance(double balance);
 	
 }

@@ -1,5 +1,7 @@
 package ProblemStatements.ATM;
 
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.Scanner;
 
 public abstract class BankAccount implements atmCompatible{
@@ -99,7 +101,7 @@ public abstract class BankAccount implements atmCompatible{
 	 */
 
 	private String accountHolderName;
-	private double balance;
+	private static double balance;
 	private Scanner scanner = new Scanner(System.in);
 
 	public BankAccount() {
@@ -159,6 +161,18 @@ public abstract class BankAccount implements atmCompatible{
 	// account holder's name.
 	public String getAccountName() {
 		return accountHolderName;
+	}
+	
+	public void saveBalance(double balance) {
+		try {
+			FileWriter writer = new FileWriter("Balance.txt");
+			writer.write(String.valueOf(balance));
+			writer.close();
+			
+		} catch (IOException e) {
+			System.out.println("Cannot update Balance");
+			e.printStackTrace();
+		}
 	}
 
 	// Main Method
@@ -225,6 +239,7 @@ public abstract class BankAccount implements atmCompatible{
 				account.withDraw(withDrawalAmount);
 				System.out.println("Balance: " + account.getBalance());
 			} else if (selectedOption == 4) {
+				account.saveBalance(balance);
 				continue;
 			} else {
 				System.out.println("Enter valid Menu number");

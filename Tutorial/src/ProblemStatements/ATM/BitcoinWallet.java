@@ -37,4 +37,10 @@ public class BitcoinWallet implements atmCompatible {
 		
 	}
 
+	@Override
+	public void saveBalance(double balance) {
+		// TODO Auto-generated method stub
+		
+	}
+
 }
