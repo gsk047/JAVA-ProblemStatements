@@ -1,0 +1,45 @@
+Looking at your list, what data type would you assign to each one?
+
+Engine (e.g., "V6", "2.0L") → ?
+
+Model (e.g., "Mustang") → ?
+
+Color (e.g., "Red") → ?
+
+Transmission Boost required (Yes/No) → ?
+
+Tire Size (e.g., 18 or 18.5) → ?
+
+
+
+Your Mission: Can you write a new method (outside of main, but inside your class) called checkTireStatus?
+
+It needs to:
+
+Accept a Car object as a parameter (e.g., Car carInput).
+
+Check if the car's tireSize is greater than 20.
+
+If it is, print "Big tires!".
+
+Else, print "Standard tires.".
+
+
+
+The Scenario: Let's pretend we have a method that acts like a car factory. You ask for a car, and it builds one and gives it to you.
+
+Your Mission: Can you write a new method inside your Car class called createCar?
+
+Here is what it needs to do:
+
+Return Type: It should return a Car object (instead of void).
+
+Body: Inside the method:
+
+Create a new Car() object.
+
+Set its model to something specific (like "Corvette").
+
+Set its color to something specific (like "Yellow").
+
+Return that car object.

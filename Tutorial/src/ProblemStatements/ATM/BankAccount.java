@@ -4,6 +4,8 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.util.Scanner;
 
+//import sun.jvm.hotspot.oops.java_lang_Class;
+
 public abstract class BankAccount implements atmCompatible{
 
 	/*
@@ -173,6 +175,30 @@ public abstract class BankAccount implements atmCompatible{
 			System.out.println("Cannot update Balance");
 			e.printStackTrace();
 		}
+	}
+	
+	public static void loadBalance() {
+		java.io.File file = new java.io.File("Balance.txt");
+		if (file.exists()) {
+	        try {
+	            // 2. Open a Scanner to read the file
+	            Scanner fileReader = new Scanner(file);
+	            
+	            // 3. Read the number
+	            if (fileReader.hasNextDouble()) {
+	                double savedMoney = fileReader.nextDouble();
+	                fileReader.close();
+	                System.out.println("Welcome Back! Account restored.");
+//	                return savedMoney;
+	            }
+	            fileReader.close();
+	            
+	        } catch (java.io.FileNotFoundException e) {
+	            System.out.println("Error reading account file.");
+	        }
+	    }
+		
+		
 	}
 
 	// Main Method

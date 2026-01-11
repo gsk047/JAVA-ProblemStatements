@@ -29,3 +29,29 @@ Write the saveBalance method using the logic above.
 Call it when the user selects "Exit".
 
 Test it: Run the app, deposit some money, choose "Exit", and then look in your project folder. You should see a new file named balance.txt containing your number!
+
+
+Step 1: Build the "Loader" Method 🛠️
+You need a new static method in your main class (just like saveBalance). Let's call it loadBalance.
+
+The Requirements:
+
+Return Type: It needs to give back a number. So instead of void, it should return double.
+
+The File Object: You need to create a java.io.File object pointing to "Balance.txt". This lets us check if the file even exists.
+
+The Check: Use an if statement to check file.exists().
+
+Scenario A (File Exists): We read the number inside.
+
+Scenario B (No File): This is a new user. Return a default starting amount (e.g., 1000.0).
+
+Reading the Data: Inside Scenario A, you need a tool to read text. You already know Scanner for reading keyboard input (System.in). Guess what? Scanner can also read files!
+
+Initialize: Scanner fileReader = new Scanner(fileObject);
+
+Read: double savedMoney = fileReader.nextDouble();
+
+Crucial: Don't forget to close() the scanner.
+
+Error Handling: Just like writing, reading files is risky (file corrupted, permission denied). Wrap the reading part in a try-catch block for FileNotFoundException.
